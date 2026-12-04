@@ -1,0 +1,411 @@
+Error: Library Compiler executable path is not set. (PT-063)
+
+                                 PrimeTime (R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 16, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+# power analysis of the radix-4 booth design after layout
+# needs ../icc-par/booth_par.sv, ../icc-par/booth_par.sbpf.max and ../vcs-post-par/booth_inter.vcd, booth_inter.bsaif
+# run from build/pt-pwr: pt_shell -f booth_run-pt.tcl | tee booth_pt.log
+set search_path "/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/"
+/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/
+set target_library "saed90nm_max.db"
+saed90nm_max.db
+set link_path "* $target_library"
+* saed90nm_max.db
+set power_enable_analysis "true"
+Information: Checked out license 'PrimePower' (PT-019)
+true
+read_verilog "../icc-par/booth_par.sv"
+1
+current_design "mul"
+Information: current_design won't return any data before link (DES-071)
+link
+Loading db file '/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db'
+Loading verilog file 'build/icc-par/booth_par.sv'
+Linking design mul...
+Removed 1514 unconnected cells and blackboxes.
+Information: Removing 15 unneeded designs..... (LNK-034)
+Information: 207 (92.41%) library cells are unused in library saed90nm_max..... (LNK-045)
+Information: total 207 library cells are unused (LNK-046)
+Design 'mul' was successfully linked.
+Information: There are 366 leaf cells, ports, hiers and 930 nets in the design (LNK-047)
+1
+set power_analysis_mode "averaged"
+averaged
+read_saif "../vcs-post-par/booth_inter.bsaif" -strip_path "mul_testbench/mul_calc"
+
+======================================================================
+Summary:
+Total number of nets = 378
+Number of annotated nets = 378 (100.00%)
+Total number of leaf cells = 316
+Number of fully annotated leaf cells = 284 (89.87%)
+======================================================================
+
+1
+report_switching_activity -list_not_annotated
+****************************************
+Report : Switching Activity
+	-list_not_annotated
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:31 2026
+****************************************
+
+ Switching Activity Overview Statistics for "mul"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                  From Activity     From         From         From             From            From                                                            Not
+Object Type       File (%)          SSA (%)      SSA Force (%) SSA Force (%)   SCA (%)         Clock (%)       Default (%)     Propagated(%)   Implied(%)      Annotated(%)  Total
+                                                 Annotated    Implied                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nets             378(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      378
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Nets Driven by
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Primary Input     18(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      18
+Tri-State         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Black Box         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Sequential        32(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      32
+Combinational     328(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      328
+Memory            0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Clock Gate        0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Static Probability Overview Statistics for "mul"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                  From Activity     From         From         From             From            From                                                            Not
+Object Type       File (%)          SSA (%)      SSA Force (%) SSA Force (%)   SCA (%)         Clock (%)       Default (%)     Propagated(%)   Implied(%)      Annotated(%)  Total
+                                                 Annotated    Implied                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nets             378(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      378
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Nets Driven by
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Primary Input     18(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      18
+Tri-State         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Black Box         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Sequential        32(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      32
+Combinational     328(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      328
+Memory            0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Clock Gate        0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+List of nonannotated nets :
+1
+read_parasitics -increment -format sbpf "../icc-par/booth_par.sbpf.max"
+Information: Log for 'read_parasitics command' will be generated in 'parasitics_command.log'. (PARA-107)
+Information: read_parasitics command is executed in background
+1
+report_power -verbose -hierarchy
+Information: Using automatic max wire load selection group 'predcaps'. (ENV-003)
+Information: Using automatic min wire load selection group 'predcaps'. (ENV-003)
+Information: Building multi voltage information for entire design. (MV-022)
+Warning: Some timing arcs have been disabled for breaking timing loops or because of constant propagation. Use the 'report_disable_timing' command to get the list of these disabled timing arcs. (PTE-003)
+Information: Running averaged power analysis... (PWR-601)
+Information: Running power calculation with 4 threads. (PWR-602)
+****************************************
+Report : Averaged Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               booth_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_booth
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1       csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l2       csa32_2      8000        saed90nm_max  automatic-by-area
+core/enc1          booth_encoder_3
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc2          booth_encoder_2
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc3          booth_encoder_1
+                                ForQA       saed90nm_max  automatic-by-area
+core/gen0          booth_ppgen_0
+                                8000        saed90nm_max  automatic-by-area
+core/gen1          booth_ppgen_3
+                                8000        saed90nm_max  automatic-by-area
+core/gen2          booth_ppgen_2
+                                8000        saed90nm_max  automatic-by-area
+core/gen3          booth_ppgen_1
+                                8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+core/enc0          booth_encoder_0
+                                ForQA       saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   2.72e-05 8.73e-06 1.60e-05 5.19e-05 100.0
+  core (booth_core)                   2.68e-05 7.88e-06 1.30e-05 4.77e-05  91.8
+    tree (csa_tree_booth)             1.72e-05 4.60e-06 6.82e-06 2.86e-05  55.1
+      l3 (csa32_1)                    6.62e-06 1.95e-06 2.27e-06 1.08e-05  20.9
+      l1 (csa32_0)                    4.75e-06 1.26e-06 2.29e-06 8.31e-06  16.0
+      l2 (csa32_2)                    5.80e-06 1.39e-06 2.26e-06 9.45e-06  18.2
+    enc1 (booth_encoder_3)            1.00e-07 4.80e-08 2.00e-07 3.49e-07   0.7
+    enc2 (booth_encoder_2)            1.14e-07 5.56e-08 1.56e-07 3.26e-07   0.6
+    enc3 (booth_encoder_1)            1.60e-07 1.80e-07 1.54e-07 4.93e-07   1.0
+    gen0 (booth_ppgen_0)              1.86e-06 7.27e-07 9.27e-07 3.51e-06   6.8
+    gen1 (booth_ppgen_3)              2.77e-07 6.38e-08 9.72e-07 1.31e-06   2.5
+    gen2 (booth_ppgen_2)              2.95e-07 7.29e-08 8.91e-07 1.26e-06   2.4
+    gen3 (booth_ppgen_1)              1.29e-06 4.38e-07 8.16e-07 2.54e-06   4.9
+    cpa (cpa16)                       4.98e-06 1.23e-06 1.54e-06 7.75e-06  14.9
+      add_11 (cpa16_DW01_add_0)       4.98e-06 1.23e-06 1.54e-06 7.75e-06  14.9
+    enc0 (booth_encoder_0)            2.56e-07 2.17e-07 2.08e-07 6.81e-07   1.3
+1
+report_power -verbose -hierarchy > booth_pwr_average.rpt
+set power_analysis_mode "time_based"
+Information: Switched to Time_based power analysis mode.
+             Activity data, power analysis options and results are reset.
+             Please provide activity data for analysis in the current mode.
+time_based
+read_vcd "../vcs-post-par/booth_inter.vcd" -strip_path "mul_testbench/mul_calc"
+
+======================================================================
+Summary:
+Total number of nets = 378
+Number of annotated nets = 378 (100.00%)
+Total number of leaf cells = 316
+Number of fully annotated leaf cells = 284 (89.87%)
+======================================================================
+
+1
+report_switching_activity -list_not_annotated
+****************************************
+Report : Switching Activity
+	-list_not_annotated
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+ Switching Activity Overview Statistics for "mul"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                  From Activity     From         From         From             From            From                                                            Not
+Object Type       File (%)          SSA (%)      SSA Force (%) SSA Force (%)   SCA (%)         Clock (%)       Default (%)     Propagated(%)   Implied(%)      Annotated(%)  Total
+                                                 Annotated    Implied                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nets             378(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      378
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Nets Driven by
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Primary Input     18(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      18
+Tri-State         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Black Box         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Sequential        32(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      32
+Combinational     328(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      328
+Memory            0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Clock Gate        0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Static Probability Overview Statistics for "mul"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+                  From Activity     From         From         From             From            From                                                            Not
+Object Type       File (%)          SSA (%)      SSA Force (%) SSA Force (%)   SCA (%)         Clock (%)       Default (%)     Propagated(%)   Implied(%)      Annotated(%)  Total
+                                                 Annotated    Implied                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nets             378(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      378
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Nets Driven by
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Primary Input     18(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      18
+Tri-State         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Black Box         0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Sequential        32(100.00%)       0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      32
+Combinational     328(100.00%)      0(0.00%)     0(0.00%)     0(0.00%)         0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)        0(0.00%)      328
+Memory            0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+Clock Gate        0(0%)             0(0%)        0(0%)        0(0%)            0(0%)           0(0%)           0(0%)           0(0%)           0(0%)           0(0%)         0
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+List of nonannotated nets :
+1
+read_parasitics -increment -format sbpf "../icc-par/booth_par.sbpf.max"
+Information: read_parasitics command is executed in main thread
+Warning: The "-increment" option is obsolete and will be removed in the upcoming release.Please update your scripts or they will fail! (PARA-113)
+Warning: SBPF format is deprecated; it will be obsoleted and removed starting with the 2015.12 release of PrimeTime. (PT-007)
+Information: Derived library resistance unit is 999.999939 Kohm (Time unit is 1 ns, and Capacitance unit is 0.001000 pF). (DES-028)
+Error: Parasitics of nets are double annotated (for example, net clk, at terminal ra_reg_1_/CLK ). Ignoring invalid double-annotated parasitics. (PARA-114)
+
+****************************************
+Report : read_parasitics build/icc-par/booth_par.sbpf.max
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+        1 error(s)
+        Format is SBPF
+        Annotated nets                   :            0
+        Annotated capacitances           :            0
+        Annotated resistances            :            0
+        Reduced coupling capacitances    :            0
+        Annotated PI models              :            0
+        Annotated Elmore delays          :            0
+
+Information: Invalidating logical update. (PTE-139)
+1
+report_power -verbose -hierarchy
+Information: Running time_based power analysis... (PWR-601)
+Information: Reading vcd file 'build/vcs-post-par/booth_inter.vcd'
+Information: The waveform options are:
+		File name:	primetime_px.fsdb
+		File format:	fsdb
+		Time interval:	0.001ns
+		Hierarchical level:	all
+
+Information: Power analysis is running, please wait ...
+
+
+Information: analysis is done for time window (0ns - 512ns)
+
+Information: Total simulation time = 512.000000 ns
+****************************************
+Report : Time Based Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+Sampling Interval: 0.001 ns
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               booth_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_booth
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1       csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l2       csa32_2      8000        saed90nm_max  automatic-by-area
+core/enc1          booth_encoder_3
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc2          booth_encoder_2
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc3          booth_encoder_1
+                                ForQA       saed90nm_max  automatic-by-area
+core/gen0          booth_ppgen_0
+                                8000        saed90nm_max  automatic-by-area
+core/gen1          booth_ppgen_3
+                                8000        saed90nm_max  automatic-by-area
+core/gen2          booth_ppgen_2
+                                8000        saed90nm_max  automatic-by-area
+core/gen3          booth_ppgen_1
+                                8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+core/enc0          booth_encoder_0
+                                ForQA       saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   2.22e-05 8.33e-06 1.60e-05 4.65e-05 100.0
+  core (booth_core)                   2.18e-05 7.39e-06 1.30e-05 4.22e-05  90.7
+    tree (csa_tree_booth)             1.37e-05 4.05e-06 6.81e-06 2.45e-05  52.7
+      l3 (csa32_1)                    5.50e-06 1.71e-06 2.27e-06 9.48e-06  20.4
+      l1 (csa32_0)                    3.49e-06 1.08e-06 2.29e-06 6.86e-06  14.7
+      l2 (csa32_2)                    4.67e-06 1.26e-06 2.25e-06 8.18e-06  17.6
+    enc1 (booth_encoder_3)            4.99e-08 7.26e-08 2.08e-07 3.30e-07   0.7
+    enc2 (booth_encoder_2)            4.86e-08 7.19e-08 1.68e-07 2.89e-07   0.6
+    enc3 (booth_encoder_1)            9.68e-08 2.00e-07 1.59e-07 4.56e-07   1.0
+    gen0 (booth_ppgen_0)              1.61e-06 6.57e-07 9.52e-07 3.22e-06   6.9
+    gen1 (booth_ppgen_3)              2.08e-07 9.78e-08 9.75e-07 1.28e-06   2.8
+    gen2 (booth_ppgen_2)              2.06e-07 1.06e-07 8.94e-07 1.21e-06   2.6
+    gen3 (booth_ppgen_1)              1.24e-06 4.54e-07 8.21e-07 2.51e-06   5.4
+    cpa (cpa16)                       4.19e-06 1.21e-06 1.52e-06 6.91e-06  14.9
+      add_11 (cpa16_DW01_add_0)       4.19e-06 1.21e-06 1.52e-06 6.91e-06  14.9
+    enc0 (booth_encoder_0)            2.37e-07 2.33e-07 2.11e-07 6.81e-07   1.5
+
+
+                                      Peak     Peak            Glitch   X-tran
+Hierarchy                             Power    Time            Power    Power
+--------------------------------------------------------------------------------
+mul                                   3.64e-03 490.285-490.286 4.76e-06    0.000
+  core (booth_core)                   3.64e-03 490.285-490.286 4.76e-06    0.000
+    tree (csa_tree_booth)             3.21e-03 130.543-130.544 3.71e-06    0.000
+      l3 (csa32_1)                    1.69e-03 250.888-250.889 1.40e-06    0.000
+      l1 (csa32_0)                    2.07e-03 330.548-330.549 1.06e-06    0.000
+      l2 (csa32_2)                    1.58e-03 130.645-130.646 1.25e-06    0.000
+    enc1 (booth_encoder_3)            1.78e-04 450.231-450.232    0.000    0.000
+    enc2 (booth_encoder_2)            1.90e-04 450.231-450.232 6.70e-10    0.000
+    enc3 (booth_encoder_1)            3.75e-04  90.231-90.232  3.43e-10    0.000
+    gen0 (booth_ppgen_0)              1.24e-03 410.344-410.345 2.52e-07    0.000
+    gen1 (booth_ppgen_3)              7.75e-04 490.259-490.260    0.000    0.000
+    gen2 (booth_ppgen_2)              8.23e-04 490.270-490.271 5.74e-09    0.000
+    gen3 (booth_ppgen_1)              1.06e-03 210.368-210.369 4.03e-08    0.000
+    cpa (cpa16)                       9.44e-04 170.979-170.980 6.82e-07    0.000
+      add_11 (cpa16_DW01_add_0)       9.44e-04 170.979-170.980 6.82e-07    0.000
+    enc0 (booth_encoder_0)            5.63e-04 450.284-450.285    0.000    0.000
+1
+report_power -verbose -hierarchy > booth_power_timebased.rpt
+quit
+
+Timing updates: 2 (2 implicit, 0 explicit) (1 incremental, 1 full, 0 logical)
+Noise updates: 0 (0 implicit, 0 explicit) (0 incremental, 0 full)
+Maximum memory usage for this session: 3664.18 MB
+CPU usage for this session: 4 seconds 
+Elapsed time for this session: 4 seconds
+Diagnostics summary: 2 errors, 3 warnings, 15 informationals
+
+Thank you for using pt_shell!

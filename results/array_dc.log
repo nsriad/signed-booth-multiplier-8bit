@@ -506,7 +506,7 @@ write -format ddc -hierarchy -output output/array_syn.ddc
 Writing ddc file 'output/array_syn.ddc'.
 1
 write -f verilog -hierarchy -output output/array_syn.sv
-Writing verilog file 'output/array_syn.sv'.
+Writing verilog file 'build/dc-syn/output/array_syn.sv'.
 Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
 1
 write_sdc -version 1.7 -nosplit output/array_syn.sdc

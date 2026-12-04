@@ -2,7 +2,7 @@ Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detec
 Please use '-no_save' simv switch to avoid re-execution or '-suppress=ASLR_DETECTED_INFO' to suppress this message.
 Chronologic VCS simulator copyright 1991-2023
 Contains Synopsys proprietary information.
-Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Nov 23 16:30 2026
+Compiler version V-2023.12-SP2_Full64; Runtime version V-2023.12-SP2_Full64;  Dec  3 22:03 2026
 design: radix-4 booth
 a= -128, b= -128, product=  16384, expected=  16384
 a= -128, b=  127, product= -16256, expected= -16256
@@ -20,9 +20,9 @@ checked 12 corner cases and 65536 pairs, 0 errors
 All tests completed successfully
 
 
-$finish called from file "../../src/mul_testbench.sv", line 79.
+$finish called from file "../../src/mul_testbench.sv", line 90.
 $finish at simulation time           2621952000
            V C S   S i m u l a t i o n   R e p o r t 
 Time: 2621952000 ps
 CPU Time:      0.230 seconds;       Data structure size:   0.0Mb
-Mon Nov 23 16:30:53 2026
+Thu Dec  3 22:03:16 2026

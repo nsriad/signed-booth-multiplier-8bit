@@ -1,0 +1,75 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               booth_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_booth
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1       csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l2       csa32_2      8000        saed90nm_max  automatic-by-area
+core/enc1          booth_encoder_3
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc2          booth_encoder_2
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc3          booth_encoder_1
+                                ForQA       saed90nm_max  automatic-by-area
+core/gen0          booth_ppgen_0
+                                8000        saed90nm_max  automatic-by-area
+core/gen1          booth_ppgen_3
+                                8000        saed90nm_max  automatic-by-area
+core/gen2          booth_ppgen_2
+                                8000        saed90nm_max  automatic-by-area
+core/gen3          booth_ppgen_1
+                                8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+core/enc0          booth_encoder_0
+                                ForQA       saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   2.72e-05 8.73e-06 1.60e-05 5.19e-05 100.0
+  core (booth_core)                   2.68e-05 7.88e-06 1.30e-05 4.77e-05  91.8
+    tree (csa_tree_booth)             1.72e-05 4.60e-06 6.82e-06 2.86e-05  55.1
+      l3 (csa32_1)                    6.62e-06 1.95e-06 2.27e-06 1.08e-05  20.9
+      l1 (csa32_0)                    4.75e-06 1.26e-06 2.29e-06 8.31e-06  16.0
+      l2 (csa32_2)                    5.80e-06 1.39e-06 2.26e-06 9.45e-06  18.2
+    enc1 (booth_encoder_3)            1.00e-07 4.80e-08 2.00e-07 3.49e-07   0.7
+    enc2 (booth_encoder_2)            1.14e-07 5.56e-08 1.56e-07 3.26e-07   0.6
+    enc3 (booth_encoder_1)            1.60e-07 1.80e-07 1.54e-07 4.93e-07   1.0
+    gen0 (booth_ppgen_0)              1.86e-06 7.27e-07 9.27e-07 3.51e-06   6.8
+    gen1 (booth_ppgen_3)              2.77e-07 6.38e-08 9.72e-07 1.31e-06   2.5
+    gen2 (booth_ppgen_2)              2.95e-07 7.29e-08 8.91e-07 1.26e-06   2.4
+    gen3 (booth_ppgen_1)              1.29e-06 4.38e-07 8.16e-07 2.54e-06   4.9
+    cpa (cpa16)                       4.98e-06 1.23e-06 1.54e-06 7.75e-06  14.9
+      add_11 (cpa16_DW01_add_0)       4.98e-06 1.23e-06 1.54e-06 7.75e-06  14.9
+    enc0 (booth_encoder_0)            2.56e-07 2.17e-07 2.08e-07 6.81e-07   1.3
+1

@@ -3,6 +3,8 @@
 // testbench for the signed 8x8 multiplier
 // part 1: 12 corner cases, printed and saved to mul.dump
 // part 2: all 65,536 input pairs, compared with a * b
+// with POWER defined (+define+POWER), only part 1 runs, so mul.dump
+// holds just the corner cases; used for the power analysis
 module mul_testbench();
 	logic clk, rst_n; // clock, active-low reset
 	logic signed [7:0] a, b; // operands
@@ -57,6 +59,11 @@ module mul_testbench();
 			$display("a=%5d, b=%5d, product=%7d, expected=%7d", a, b, product, expected);
 			if (product !== expected) errors = errors + 1;
 		end
+
+`ifdef POWER
+		$display("power run: corner cases only, %0d errors", errors);
+		$finish;
+`endif
 
 		// part 2: every input pair, no waveform (the file would be too large)
 		$dumpoff;

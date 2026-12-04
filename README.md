@@ -35,8 +35,12 @@ Ports: `clk`, `rst_n` (active low), signed `a[7:0]`, signed `b[7:0]`, signed
 
 ```
 src/            design sources and the testbench
-build/vcs-src/  RTL simulation is run here
-build/dc-syn/   Design Compiler scripts, reports/ and output/ are created here
+build/vcs-src/       RTL simulation
+build/dc-syn/        Design Compiler and Formality scripts; reports/ and output/
+build/vcs-post-syn/  gate-level simulation of the synthesized netlist
+build/icc-par/       IC Compiler scripts; layout, netlist, parasitics, reports/
+build/vcs-post-par/  gate-level simulation of the routed netlist, activity files
+build/pt-pwr/        PrimeTime PX scripts and power reports
 docs/           figures
 results/        simulation logs and tool reports used for the results below
 ```
@@ -96,33 +100,109 @@ dc_shell -f array_run-dc.tcl | tee array_dc.log
 Reports go to `build/dc-syn/reports/` and the netlist to
 `build/dc-syn/output/`. See [`build/dc-syn/README.md`](build/dc-syn/README.md).
 
+## 3. Formal verification (Formality)
+
+```
+cd build/dc-syn
+fm_shell -f booth_run-fm.tcl | tee booth_fm.log
+fm_shell -f array_run-fm.tcl | tee array_fm.log
+```
+
+A passing check reports `Verification SUCCEEDED`. The status goes to
+`reports/booth_formality.rpt` and `reports/array_formality.rpt`.
+
+## 4. Post-synthesis simulation (VCS, gate level)
+
+The same testbench runs on the synthesized netlist.
+
+```
+cd build/vcs-post-syn
+vcs -full64 -sverilog -debug_acc+all /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v ../dc-syn/output/booth_syn.sv ../../src/mul_testbench.sv
+./simv | tee booth_post_syn.log
+
+vcs -full64 -sverilog -debug_acc+all +define+ARRAY /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v ../dc-syn/output/array_syn.sv ../../src/mul_testbench.sv
+./simv | tee array_post_syn.log
+```
+
+Both logs should end with `checked 12 corner cases and 65536 pairs, 0 errors`.
+
+## 5. Place and route (IC Compiler)
+
+```
+cd build/icc-par
+icc_shell -shared_license -f booth_run-icc.tcl | tee booth_icc.log
+exit
+icc_shell -shared_license -f array_run-icc.tcl | tee array_icc.log
+exit
+```
+
+Each run writes the routed netlist (`booth_par.sv`), the parasitics
+(`booth_par.sbpf.max`), and the area, timing, and QoR reports in `reports/`.
+To run a design again, remove its library first (`rm -rf BoothLIB` or
+`rm -rf ArrayLIB`).
+
+## 6. Post-layout simulation (VCS, gate level)
+
+Two runs per design: one full check of the routed netlist, and one power run
+(`+define+POWER`) that stops after the 12 corner cases, so that the waveform
+file holds only those cases for the power analysis.
+
+```
+cd build/vcs-post-par
+vcs -full64 -sverilog -debug_acc+all ../../src/mul_testbench.sv ../icc-par/booth_par.sv /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v
+./simv | tee booth_post_par.log
+vcs -full64 -sverilog -debug_acc+all +define+POWER ../../src/mul_testbench.sv ../icc-par/booth_par.sv /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v
+./simv
+cp mul.dump booth_inter.vcd
+vcd2saif -input booth_inter.vcd -output booth_inter.bsaif
+
+vcs -full64 -sverilog -debug_acc+all +define+ARRAY ../../src/mul_testbench.sv ../icc-par/array_par.sv /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v
+./simv | tee array_post_par.log
+vcs -full64 -sverilog -debug_acc+all +define+ARRAY +define+POWER ../../src/mul_testbench.sv ../icc-par/array_par.sv /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/verilog/saed90nm.v
+./simv
+cp mul.dump array_inter.vcd
+vcd2saif -input array_inter.vcd -output array_inter.bsaif
+```
+
+## 7. Power analysis (PrimeTime PX)
+
+```
+cd build/pt-pwr
+export LD_PRELOAD=/lib64/libk5crypto.so.3:/apps/synopsys2023/icc/V-2023.12-SP5/etc/Python/lib/libffi.so.6
+pt_shell -f booth_run-pt.tcl | tee booth_pt.log
+pt_shell -f array_run-pt.tcl | tee array_pt.log
+unset LD_PRELOAD
+```
+
+Average power goes to `booth_pwr_average.rpt` and `array_pwr_average.rpt`, and
+time-based power to `booth_power_timebased.rpt` and `array_power_timebased.rpt`.
+
 ## Results
 
-Both designs pass the full VCS test: 12 corner cases and all 65,536 input
-pairs, 0 errors ([`booth_sim.log`](results/booth_sim.log),
-[`array_sim.log`](results/array_sim.log)).
+Both designs pass every check: RTL, post-synthesis, and post-layout simulation
+(12 corner cases and all 65,536 input pairs, 0 errors), and Formality
+(48 of 48 compare points equivalent). Logs and reports are in
+[`results/`](results/README.md).
 
-Synthesis with Design Compiler, SAED 90 nm `saed90nm_max` (worst case, 0.7 V),
-20 ns clock for both designs. Reports are in [`results/reports/`](results/reports/).
+Final numbers after place and route, SAED 90 nm `saed90nm_max`, 20 ns clock.
+Area and delay come from IC Compiler, power from PrimeTime PX (averaged, with
+activity from the post-layout simulation of the 12 corner cases).
 
-| design | cell area (um^2) | cells | critical path (ns) | slack (ns) | power (uW) | PDP (pJ) |
-|---|---|---|---|---|---|---|
-| Booth | 4620.0 | 316 | 19.63 | 0.01 | 29.86 | 0.586 |
-| array | 6237.4 | 449 | 15.19 | 4.45 | 32.96 | 0.501 |
+| | Booth | array | Booth vs array |
+|---|---|---|---|
+| core area (um^2) | 7575.6 | 10257.4 | -26.1% |
+| cell area (um^2) | 4620.0 | 6237.4 | -25.9% |
+| cells | 316 | 449 | -29.6% |
+| wire length (um) | 9070.5 | 14156.8 | -35.9% |
+| critical path (ns) | 10.42 | 8.04 | +29.6% |
+| average power (uW) | 51.9 | 49.4 | +5.1% |
+| PDP (pJ) | 0.541 | 0.397 | +36.2% |
 
-The Booth design is 26% smaller. Most of the difference is the CSA tree: three
-layers for five rows (1875 um^2) against seven `csa32` cells in four layers
-for nine rows (4316 um^2).
-
-These are synthesis estimates. Power uses the default switching activity in
-Design Compiler. The script sets `set_max_area 0`, so the tool trades speed for
-area while the path still fits the 20 ns clock; the Booth path also includes
-one slow inverter in the encoder, caused by the small wire-load model that
-Design Compiler picked for that block. The final numbers will come from the
-placed-and-routed netlists and from PrimeTime PX with simulated activity.
-
-Formality, post-synthesis simulation, IC Compiler, post-layout simulation, and
-PrimeTime are the next steps.
+The Booth design is about a quarter smaller, because its CSA tree reduces five
+rows instead of nine. It is slower: the encoder and partial product generator
+take longer than one AND gate, and its critical path enters the ripple-carry
+CPA at bit 1 instead of bit 5. It uses slightly more power, because it leaks
+less (16.0 against 21.0 uW) but switches more inside the tree and the CPA.
 
 ## How the designs work
 

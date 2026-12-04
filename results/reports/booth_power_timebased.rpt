@@ -1,0 +1,98 @@
+****************************************
+Report : Time Based Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:32 2026
+****************************************
+
+Sampling Interval: 0.001 ns
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               booth_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_booth
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1       csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l2       csa32_2      8000        saed90nm_max  automatic-by-area
+core/enc1          booth_encoder_3
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc2          booth_encoder_2
+                                ForQA       saed90nm_max  automatic-by-area
+core/enc3          booth_encoder_1
+                                ForQA       saed90nm_max  automatic-by-area
+core/gen0          booth_ppgen_0
+                                8000        saed90nm_max  automatic-by-area
+core/gen1          booth_ppgen_3
+                                8000        saed90nm_max  automatic-by-area
+core/gen2          booth_ppgen_2
+                                8000        saed90nm_max  automatic-by-area
+core/gen3          booth_ppgen_1
+                                8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+core/enc0          booth_encoder_0
+                                ForQA       saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   2.22e-05 8.33e-06 1.60e-05 4.65e-05 100.0
+  core (booth_core)                   2.18e-05 7.39e-06 1.30e-05 4.22e-05  90.7
+    tree (csa_tree_booth)             1.37e-05 4.05e-06 6.81e-06 2.45e-05  52.7
+      l3 (csa32_1)                    5.50e-06 1.71e-06 2.27e-06 9.48e-06  20.4
+      l1 (csa32_0)                    3.49e-06 1.08e-06 2.29e-06 6.86e-06  14.7
+      l2 (csa32_2)                    4.67e-06 1.26e-06 2.25e-06 8.18e-06  17.6
+    enc1 (booth_encoder_3)            4.99e-08 7.26e-08 2.08e-07 3.30e-07   0.7
+    enc2 (booth_encoder_2)            4.86e-08 7.19e-08 1.68e-07 2.89e-07   0.6
+    enc3 (booth_encoder_1)            9.68e-08 2.00e-07 1.59e-07 4.56e-07   1.0
+    gen0 (booth_ppgen_0)              1.61e-06 6.57e-07 9.52e-07 3.22e-06   6.9
+    gen1 (booth_ppgen_3)              2.08e-07 9.78e-08 9.75e-07 1.28e-06   2.8
+    gen2 (booth_ppgen_2)              2.06e-07 1.06e-07 8.94e-07 1.21e-06   2.6
+    gen3 (booth_ppgen_1)              1.24e-06 4.54e-07 8.21e-07 2.51e-06   5.4
+    cpa (cpa16)                       4.19e-06 1.21e-06 1.52e-06 6.91e-06  14.9
+      add_11 (cpa16_DW01_add_0)       4.19e-06 1.21e-06 1.52e-06 6.91e-06  14.9
+    enc0 (booth_encoder_0)            2.37e-07 2.33e-07 2.11e-07 6.81e-07   1.5
+
+
+                                      Peak     Peak            Glitch   X-tran
+Hierarchy                             Power    Time            Power    Power
+--------------------------------------------------------------------------------
+mul                                   3.64e-03 490.285-490.286 4.76e-06    0.000
+  core (booth_core)                   3.64e-03 490.285-490.286 4.76e-06    0.000
+    tree (csa_tree_booth)             3.21e-03 130.543-130.544 3.71e-06    0.000
+      l3 (csa32_1)                    1.69e-03 250.888-250.889 1.40e-06    0.000
+      l1 (csa32_0)                    2.07e-03 330.548-330.549 1.06e-06    0.000
+      l2 (csa32_2)                    1.58e-03 130.645-130.646 1.25e-06    0.000
+    enc1 (booth_encoder_3)            1.78e-04 450.231-450.232    0.000    0.000
+    enc2 (booth_encoder_2)            1.90e-04 450.231-450.232 6.70e-10    0.000
+    enc3 (booth_encoder_1)            3.75e-04  90.231-90.232  3.43e-10    0.000
+    gen0 (booth_ppgen_0)              1.24e-03 410.344-410.345 2.52e-07    0.000
+    gen1 (booth_ppgen_3)              7.75e-04 490.259-490.260    0.000    0.000
+    gen2 (booth_ppgen_2)              8.23e-04 490.270-490.271 5.74e-09    0.000
+    gen3 (booth_ppgen_1)              1.06e-03 210.368-210.369 4.03e-08    0.000
+    cpa (cpa16)                       9.44e-04 170.979-170.980 6.82e-07    0.000
+      add_11 (cpa16_DW01_add_0)       9.44e-04 170.979-170.980 6.82e-07    0.000
+    enc0 (booth_encoder_0)            5.63e-04 450.284-450.285    0.000    0.000
+1

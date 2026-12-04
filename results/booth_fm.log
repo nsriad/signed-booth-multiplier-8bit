@@ -1,0 +1,220 @@
+
+                                 Formality (R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 03, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+Build: 9050468
+Current time: Thu Dec  3 22:09:00 2026
+
+Loading db file '/apps/synopsys2023/fm/V-2023.12-SP5/libraries/syn/gtech.db'
+
+Script: booth_run-fm.tcl
+
+Information: Term was not able to be set up using xterm-256color . Using "xterm" by default instead. (CLE-10)
+# equivalence check of the booth netlist against the rtl
+# run from build/dc-syn after booth_run-dc.tcl: fm_shell -f booth_run-fm.tcl | tee booth_fm.log
+file mkdir reports
+set_app_var search_path "/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/ ../../src ."
+/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/ ../../src .
+set_app_var synopsys_auto_setup "true"
+true
+set_svf "booth_syn.svf"
+SVF set to 'build/dc-syn/booth_syn.svf'.
+1
+read_db -technology_library "saed90nm_max.db"
+Loading db file '/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db'
+1
+read_sverilog -r "csa32.sv cpa16.sv booth_encoder.sv booth_ppgen.sv csa_tree_booth.sv booth_core.sv mul.sv" -work_library work
+Initializing DesignWare ...
+Initialization Complete
+Loading verilog file 'src/csa32.sv'
+Loading verilog file 'src/cpa16.sv'
+Loading verilog file 'src/booth_encoder.sv'
+Loading verilog file 'src/booth_ppgen.sv'
+Loading verilog file 'src/csa_tree_booth.sv'
+Loading verilog file 'src/booth_core.sv'
+Loading verilog file 'src/mul.sv'
+Current container set to 'r'
+1
+set_top r:/WORK/mul
+Setting top design to 'r:/WORK/mul'
+Status:   Elaborating design mul   ...  
+Warning: Unsigned to signed assignment occurs. (File: src/mul.sv Line: 28)  (FMR_VLOG-057)
+Warning: Signed to unsigned assignment occurs. (File: src/mul.sv Line: 32)  (FMR_VLOG-063)
+Warning: Signed to unsigned assignment occurs. (File: src/mul.sv Line: 33)  (FMR_VLOG-063)
+Warning: Unsigned to signed assignment occurs. (File: src/mul.sv Line: 34)  (FMR_VLOG-057)
+Status:   Elaborating design booth_core   ...  
+Status:   Elaborating design booth_encoder   ...  
+Status:   Elaborating design booth_ppgen   ...  
+Status:   Elaborating design csa_tree_booth   ...  
+Status:   Elaborating design csa32   ...  
+Status:   Elaborating design cpa16   ...  
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  60 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design set to 'r:/WORK/mul' with warnings
+Reference design set to 'r:/WORK/mul'
+1
+read_ddc -i "./output/booth_syn.ddc"
+Loading ddc file 'build/dc-syn/output/booth_syn.ddc'
+No target library specified, default is WORK
+Current container set to 'i'
+1
+set_top i:/WORK/mul
+Setting top design to 'i:/WORK/mul'
+Status:  Implementing inferred operators...
+
+************ Library Checking Summary ************
+Warning:  60 unlinked power cell(s) with no power down function on an ff or latch.
+        Use 'report_libraries -defects all' for more details.
+**************************************************
+
+Top design successfully set to 'i:/WORK/mul'
+Implementation design set to 'i:/WORK/mul'
+1
+match
+Reference design is 'r:/WORK/mul'
+Implementation design is 'i:/WORK/mul'
+Status:  Checking designs...
+    Warning: 0 (1) undriven nets found in reference (implementation) design; see formality.log for list (FM-399)
+Status:  Building verification models...
+Status:  Processing Guide Commands...
+    SVF BEGIN: Timestamp: Cpu: 0.000h, Wall: 0.000h, Mem: 0.841G, Current time: Thu Dec  3 22:09:01 2026
+    SVF END: Timestamp: Cpu: 0.000h, Wall: 0.000h, Mem: 0.841G, Current time: Thu Dec  3 22:09:01 2026
+
+***************************** Guidance Summary *****************************
+                                         Status
+Command                 Accepted   Rejected  Unsupported  Unprocessed  Total
+----------------------------------------------------------------------------
+environment         :          4          0          0          0          4
+file_info           :          7          0          0          0          7
+instance_map        :          6          0          0          0          6
+mark                :         14          0          0          0         14
+transformation
+   map              :          1          0          0          0          1
+uniquify            :          3          0          0          0          3
+----------------------------------------------------------------------------
+Total               :         35          0          0          0         35
+
+
+Note: No guide_hier_map commands were found in the SVF. It is
+      important to enable guide_hier_map generation in
+      Design Compiler to avoid SVF rejections that can cause
+      aborted/failing points or long run times during verification.
+      In Design Compiler the recommended methodology uses variable
+      hdlin_enable_hier_map and command set_verification_top.
+
+SVF files read:
+      build/dc-syn/booth_syn.svf
+
+SVF files produced:
+  build/dc-syn/formality_svf/
+    svf.txt
+****************************************************************************
+
+Status:  Matching...
+    
+*********************************** Matching Results ***********************************    
+ 48 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 18 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+1
+report_unmatched_points
+**************************************************
+Report         : unmatched_points
+
+Reference      : r:/WORK/mul
+Implementation : i:/WORK/mul
+Version        : V-2023.12-SP5
+Date           : Thu Dec  3 22:09:01 2026
+**************************************************
+
+No unmatched points.
+
+1
+verify
+Reference design is 'r:/WORK/mul'
+Implementation design is 'i:/WORK/mul'
+    
+*********************************** Matching Results ***********************************    
+ 48 Compare points matched by name    
+ 0 Compare points matched by signature analysis    
+ 0 Compare points matched by topology    
+ 18 Matched primary inputs, black-box outputs    
+ 0(0) Unmatched reference(implementation) compare points    
+ 0(0) Unmatched reference(implementation) primary inputs, black-box outputs    
+****************************************************************************************
+
+Status:  Verifying...
+
+***************************** Synopsys Auto Setup Summary ******************************
+
+!!! Synopsys Auto Setup Mode was enabled. !!!
+!!! Verification results are valid assuming the following setup constraints: !!!
+
+### RTL Interpretation Setup
+   set hdlin_ignore_parallel_case false
+   set hdlin_ignore_full_case false
+   set hdlin_error_on_mismatch_message false
+   set hdlin_ignore_embedded_configuration true
+
+### Undriven Signal Handling Setup
+   set verification_set_undriven_signals synthesis
+
+### Test Logic Setup
+   set verification_verify_directly_undriven_output false
+   For details see report_dont_verify_points and report_constants
+
+For further details on Synopsys Auto Setup Mode: Type man synopsys_auto_setup
+****************************************************************************************
+
+
+********************************* Verification Results *********************************
+Verification SUCCEEDED
+   ATTENTION: synopsys_auto_setup mode was enabled.
+              See Synopsys Auto Setup Summary for details.
+----------------------------------------------------------
+ Reference design: r:/WORK/mul
+ Implementation design: i:/WORK/mul
+ 48 Passing compare points
+----------------------------------------------------------------------------------------
+Matched Compare Points     BBPin    Loop   BBNet     Cut    Port     DFF     LAT   TOTAL
+----------------------------------------------------------------------------------------
+Passing (equivalent)           0       0       0       0      16      32       0      48
+Failing (not equivalent)       0       0       0       0       0       0       0       0
+****************************************************************************************
+1
+report_status > reports/booth_formality.rpt
+quit
+
+Maximum memory usage for this session: 861 MB
+CPU usage for this session: 1.44 seconds ( 0.00 hours )
+Current time: Thu Dec  3 22:09:01 2026
+Elapsed time: 1 seconds ( 0.00 hours )
+
+Thank you for using Formality (R)!

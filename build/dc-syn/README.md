@@ -29,3 +29,15 @@ booth_syn.svf               setup file for Formality
 The array run writes the same files with `array_` instead of `booth_`.
 
 The clock is `clk` with a 20 ns period.
+
+## Formality
+
+`booth_run-fm.tcl` and `array_run-fm.tcl` check that each netlist matches its
+RTL. Run them after the matching DC script, from this folder:
+
+```
+fm_shell -f booth_run-fm.tcl | tee booth_fm.log
+fm_shell -f array_run-fm.tcl | tee array_fm.log
+```
+
+The result is in `reports/booth_formality.rpt` and `reports/array_formality.rpt`.

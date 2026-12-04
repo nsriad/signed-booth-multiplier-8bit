@@ -1,0 +1,59 @@
+****************************************
+Report : Averaged Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:36 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               array_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_array
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l1b      csa32_6      8000        saed90nm_max  automatic-by-area
+core/tree/l2a      csa32_4      8000        saed90nm_max  automatic-by-area
+core/tree/l4       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1c      csa32_5      8000        saed90nm_max  automatic-by-area
+core/tree/l2b      csa32_3      8000        saed90nm_max  automatic-by-area
+core/tree/l1a      csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_2      8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   1.98e-05 8.63e-06 2.10e-05 4.94e-05 100.0
+  core (array_core)                   1.93e-05 7.76e-06 1.80e-05 4.51e-05  91.3
+    tree (csa_tree_array)             1.59e-05 4.75e-06 1.55e-05 3.61e-05  73.1
+      l1b (csa32_6)                   1.78e-06 4.98e-07 2.20e-06 4.48e-06   9.1
+      l2a (csa32_4)                   2.37e-06 7.17e-07 2.22e-06 5.31e-06  10.7
+      l4 (csa32_1)                    3.87e-06 1.39e-06 2.24e-06 7.49e-06  15.2
+      l1c (csa32_5)                   1.20e-06 3.16e-07 2.19e-06 3.71e-06   7.5
+      l2b (csa32_3)                   1.89e-06 5.22e-07 2.19e-06 4.60e-06   9.3
+      l1a (csa32_0)                   1.92e-06 4.94e-07 2.21e-06 4.62e-06   9.4
+      l3 (csa32_2)                    2.87e-06 8.20e-07 2.22e-06 5.91e-06  12.0
+    cpa (cpa16)                       2.53e-06 7.23e-07 1.54e-06 4.80e-06   9.7
+      add_11 (cpa16_DW01_add_0)       2.53e-06 7.23e-07 1.54e-06 4.80e-06   9.7
+1

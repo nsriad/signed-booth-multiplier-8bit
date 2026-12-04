@@ -1,0 +1,97 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:12:39 2026
+****************************************
+
+ * Some/all delay information is back-annotated.
+
+Operating Conditions: WORST   Library: saed90nm_max
+	Parasitic source    : LPE
+	Parasitic mode      : RealRC
+	Extraction mode     : MIN_MAX
+	Extraction derating : 125/125/125
+
+Information: Percent of Arnoldi-based delays =  8.13%
+
+  Startpoint: rb_reg_1_ (rising edge-triggered flip-flop clocked by ideal_clock1)
+  Endpoint: product_reg_15_
+            (rising edge-triggered flip-flop clocked by ideal_clock1)
+  Path Group: ideal_clock1
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock ideal_clock1 (rise edge)                          0.00       0.00
+  clock network delay (propagated)                        0.00       0.00
+  rb_reg_1_/CLK (DFFARX1)                                 0.00       0.00 r
+  rb_reg_1_/Q (DFFARX1)                                   0.71       0.71 r
+  core/b[1] (booth_core)                                  0.00       0.71 r
+  core/U4/ZN (INVX0)                                      0.14 &     0.85 f
+  core/U5/ZN (INVX0)                                      0.12 &     0.97 r
+  core/enc0/g[2] (booth_encoder_0)                        0.00       0.97 r
+  core/enc0/U2/Q (AND2X1)                                 0.34 &     1.31 r
+  core/enc0/U4/QN (NOR2X0)                                0.19 &     1.50 f
+  core/enc0/U3/QN (NOR2X0)                                0.24 &     1.74 r
+  core/enc0/two (booth_encoder_0)                         0.00       1.74 r
+  core/gen0/two (booth_ppgen_0)                           0.00       1.74 r
+  core/gen0/U18/ZN (INVX0)                                0.15 &     1.89 f
+  core/gen0/U20/ZN (INVX0)                                0.16 &     2.05 r
+  core/gen0/U12/QN (AOI22X1)                              0.44 &     2.49 f
+  core/gen0/U17/Q (XNOR2X1)                               0.42 &     2.91 f
+  core/gen0/pp[1] (booth_ppgen_0)                         0.00       2.91 f
+  core/tree/r0[1] (csa_tree_booth)                        0.00       2.91 f
+  core/tree/l1/x[1] (csa32_0)                             0.00       2.91 f
+  core/tree/l1/U33/Q (XOR2X1)                             0.32 &     3.23 f
+  core/tree/l1/U10/Q (XOR2X1)                             0.33 &     3.56 f
+  core/tree/l1/s[1] (csa32_0)                             0.00       3.56 f
+  core/tree/l2/x[1] (csa32_2)                             0.00       3.56 f
+  core/tree/l2/U33/Q (XOR2X1)                             0.29 &     3.85 f
+  core/tree/l2/U10/Q (XOR2X1)                             0.32 &     4.16 f
+  core/tree/l2/s[1] (csa32_2)                             0.00       4.16 f
+  core/tree/l3/x[1] (csa32_1)                             0.00       4.16 f
+  core/tree/l3/U33/Q (XOR2X1)                             0.29 &     4.45 f
+  core/tree/l3/U10/Q (XOR2X1)                             0.34 &     4.80 f
+  core/tree/l3/s[1] (csa32_1)                             0.00       4.80 f
+  core/tree/s[1] (csa_tree_booth)                         0.00       4.80 f
+  core/cpa/s[1] (cpa16)                                   0.00       4.80 f
+  core/cpa/add_11/A[1] (cpa16_DW01_add_0)                 0.00       4.80 f
+  core/cpa/add_11/U1_1/CO (FADDX1)                        0.40 &     5.20 f
+  core/cpa/add_11/U1_2/CO (FADDX1)                        0.38 &     5.58 f
+  core/cpa/add_11/U1_3/CO (FADDX1)                        0.39 &     5.97 f
+  core/cpa/add_11/U1_4/CO (FADDX1)                        0.38 &     6.35 f
+  core/cpa/add_11/U1_5/CO (FADDX1)                        0.38 &     6.73 f
+  core/cpa/add_11/U1_6/CO (FADDX1)                        0.38 &     7.12 f
+  core/cpa/add_11/U1_7/CO (FADDX1)                        0.38 &     7.50 f
+  core/cpa/add_11/U1_8/CO (FADDX1)                        0.39 &     7.89 f
+  core/cpa/add_11/U1_9/CO (FADDX1)                        0.38 &     8.27 f
+  core/cpa/add_11/U1_10/CO (FADDX1)                       0.38 &     8.65 f
+  core/cpa/add_11/U1_11/CO (FADDX1)                       0.41 &     9.06 f
+  core/cpa/add_11/U1_12/CO (FADDX1)                       0.39 &     9.45 f
+  core/cpa/add_11/U1_13/CO (FADDX1)                       0.38 &     9.83 f
+  core/cpa/add_11/U1_14/CO (FADDX1)                       0.35 &    10.18 f
+  core/cpa/add_11/U1_15/Q (XOR3X1)                        0.24 &    10.42 r
+  core/cpa/add_11/SUM[15] (cpa16_DW01_add_0)              0.00      10.42 r
+  core/cpa/p[15] (cpa16)                                  0.00      10.42 r
+  core/p[15] (booth_core)                                 0.00      10.42 r
+  product_reg_15_/D (DFFARX1)                             0.00 &    10.42 r
+  data arrival time                                                 10.42
+
+  clock ideal_clock1 (rise edge)                         20.00      20.00
+  clock network delay (propagated)                        0.00      20.00
+  product_reg_15_/CLK (DFFARX1)                           0.00      20.00 r
+  library setup time                                     -0.36      19.64
+  data required time                                                19.64
+  --------------------------------------------------------------------------
+  data required time                                                19.64
+  data arrival time                                                -10.42
+  --------------------------------------------------------------------------
+  slack (MET)                                                        9.23
+
+
+1

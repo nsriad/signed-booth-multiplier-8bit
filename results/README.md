@@ -1,17 +1,17 @@
 # Results
 
-Logs and reports copied here after each tool run. Each file is replaced when
-the run is repeated, so this folder always holds the latest numbers.
+Logs and reports from each step of the flow, for both designs. Each file is
+replaced when the step is run again.
 
-| file | what it holds |
+| file | step |
 |---|---|
-| `booth_sim.log`, `array_sim.log` | VCS run: 12 corner cases and 65,536 pairs, 0 errors |
-| `booth_dc.log`, `array_dc.log` | Design Compiler log of `booth_run-dc.tcl` and `array_run-dc.tcl` |
-| `reports/*_area.rpt` | cell area, total and per block |
-| `reports/*_timing.rpt` | critical path |
-| `reports/*_power.rpt` | power estimate, total and per block |
-| `reports/*_qor.rpt` | summary: levels of logic, slack, cell count, area |
-| `dve_booth.png`, `dve_array.png` | DVE waveforms of the 12 corner cases, two's complement |
+| `*_sim.log` | RTL simulation (VCS) |
+| `*_dc.log`, `reports/*_{area,timing,power,qor}.rpt` | synthesis (Design Compiler) |
+| `*_fm.log`, `reports/*_formality.rpt` | equivalence check (Formality) |
+| `*_post_syn.log` | gate-level simulation of the synthesized netlist |
+| `*_icc.log`, `reports/*_par_{area,timing,qor}.rpt` | place and route (IC Compiler) |
+| `*_post_par.log` | gate-level simulation of the routed netlist |
+| `*_pt.log`, `reports/*_pwr_average.rpt`, `reports/*_power_timebased.rpt` | power (PrimeTime PX) |
+| `dve_booth.png`, `dve_array.png` | DVE waveforms of the 12 corner cases |
 
-Layout and power reports from IC Compiler and PrimeTime will be added here
-with the same `booth_` and `array_` prefixes.
+`*` is `booth` or `array`.

@@ -1,0 +1,78 @@
+****************************************
+Report : Time Based Power
+	-hierarchy
+	-verbose
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 22:17:37 2026
+****************************************
+
+Sampling Interval: 0.001 ns
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Cell               Design       Wire_model  Library       Selection_type
+--------------------------------------------------------------------------------
+                   mul          8000        saed90nm_max  automatic-by-area
+core               array_core   8000        saed90nm_max  automatic-by-area
+core/tree          csa_tree_array
+                                8000        saed90nm_max  automatic-by-area
+core/tree/l1b      csa32_6      8000        saed90nm_max  automatic-by-area
+core/tree/l2a      csa32_4      8000        saed90nm_max  automatic-by-area
+core/tree/l4       csa32_1      8000        saed90nm_max  automatic-by-area
+core/tree/l1c      csa32_5      8000        saed90nm_max  automatic-by-area
+core/tree/l2b      csa32_3      8000        saed90nm_max  automatic-by-area
+core/tree/l1a      csa32_0      8000        saed90nm_max  automatic-by-area
+core/tree/l3       csa32_2      8000        saed90nm_max  automatic-by-area
+core/cpa           cpa16        8000        saed90nm_max  automatic-by-area
+core/cpa/add_11    cpa16_DW01_add_0
+                                8000        saed90nm_max  automatic-by-area
+
+Power-specific unit information :
+    Voltage Units = 1 V
+    Capacitance Units = 0.001 pf
+    Time Units = 1 ns
+    Dynamic Power Units = 1 W
+    Leakage Power Units = 1 W
+
+
+
+                                      Int      Switch   Leak     Total
+Hierarchy                             Power    Power    Power    Power    %
+----------------------------------------------------------------------------------
+mul                                   1.72e-05 7.93e-06 2.09e-05 4.60e-05 100.0
+  core (array_core)                   1.67e-05 6.99e-06 1.79e-05 4.17e-05  90.5
+    tree (csa_tree_array)             1.38e-05 4.35e-06 1.55e-05 3.36e-05  73.0
+      l1b (csa32_6)                   1.44e-06 5.15e-07 2.19e-06 4.15e-06   9.0
+      l2a (csa32_4)                   2.06e-06 6.34e-07 2.22e-06 4.92e-06  10.7
+      l4 (csa32_1)                    3.37e-06 1.25e-06 2.24e-06 6.87e-06  14.9
+      l1c (csa32_5)                   1.21e-06 2.98e-07 2.20e-06 3.71e-06   8.1
+      l2b (csa32_3)                   1.58e-06 4.43e-07 2.19e-06 4.21e-06   9.2
+      l1a (csa32_0)                   1.55e-06 4.58e-07 2.20e-06 4.20e-06   9.1
+      l3 (csa32_2)                    2.56e-06 7.48e-07 2.22e-06 5.52e-06  12.0
+    cpa (cpa16)                       2.08e-06 6.16e-07 1.54e-06 4.24e-06   9.2
+      add_11 (cpa16_DW01_add_0)       2.08e-06 6.16e-07 1.54e-06 4.24e-06   9.2
+
+
+                                      Peak     Peak            Glitch   X-tran
+Hierarchy                             Power    Time            Power    Power
+--------------------------------------------------------------------------------
+mul                                   1.08e-02 170.271-170.272 2.58e-06    0.000
+  core (array_core)                   1.08e-02 170.271-170.272 2.58e-06    0.000
+    tree (csa_tree_array)             1.08e-02 170.271-170.272 1.94e-06    0.000
+      l1b (csa32_6)                   4.87e-03 170.271-170.272 4.29e-08    0.000
+      l2a (csa32_4)                   1.56e-03 210.310-210.311 2.58e-07    0.000
+      l4 (csa32_1)                    1.22e-03 250.574-250.575 8.19e-07    0.000
+      l1c (csa32_5)                   9.36e-04 210.336-210.337 1.03e-10    0.000
+      l2b (csa32_3)                   1.27e-03 170.379-170.380 2.48e-07    0.000
+      l1a (csa32_0)                   4.20e-03 170.271-170.272 1.00e-07    0.000
+      l3 (csa32_2)                    1.56e-03 250.456-250.457 4.69e-07    0.000
+    cpa (cpa16)                       9.93e-04 330.858-330.859 6.36e-07    0.000
+      add_11 (cpa16_DW01_add_0)       9.93e-04 330.858-330.859 6.36e-07    0.000
+1
