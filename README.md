@@ -98,22 +98,28 @@ Reports go to `build/dc-syn/reports/` and the netlist to
 
 ## Results
 
-The Booth design passes the full VCS test: 12 corner cases and all 65,536
-input pairs, 0 errors ([`results/booth_sim.log`](results/booth_sim.log)).
+Both designs pass the full VCS test: 12 corner cases and all 65,536 input
+pairs, 0 errors ([`booth_sim.log`](results/booth_sim.log),
+[`array_sim.log`](results/array_sim.log)).
 
 Synthesis with Design Compiler, SAED 90 nm `saed90nm_max` (worst case, 0.7 V),
-20 ns clock. Reports are in [`results/`](results/README.md).
+20 ns clock for both designs. Reports are in [`results/reports/`](results/reports/).
 
-| design | cell area (um^2) | cells | critical path (ns) | power (uW) | PDP (pJ) |
-|---|---|---|---|---|---|
-| Booth | 4620.0 | 316 | 19.63 | 29.86 | 0.586 |
-| array | - | - | - | - | - |
+| design | cell area (um^2) | cells | critical path (ns) | slack (ns) | power (uW) | PDP (pJ) |
+|---|---|---|---|---|---|---|
+| Booth | 4620.0 | 316 | 19.63 | 0.01 | 29.86 | 0.586 |
+| array | 6237.4 | 449 | 15.19 | 4.45 | 32.96 | 0.501 |
 
-These are synthesis estimates. Power uses the default switching activity
-in Design Compiler, and the script sets `set_max_area 0`, so the tool trades
-speed for area until the path just fits the 20 ns clock (slack 0.01 ns).
-The final comparison will use a tighter clock, the placed-and-routed
-netlist, and power from PrimeTime PX with simulated activity.
+The Booth design is 26% smaller. Most of the difference is the CSA tree: three
+layers for five rows (1875 um^2) against seven `csa32` cells in four layers
+for nine rows (4316 um^2).
+
+These are synthesis estimates. Power uses the default switching activity in
+Design Compiler. The script sets `set_max_area 0`, so the tool trades speed for
+area while the path still fits the 20 ns clock; the Booth path also includes
+one slow inverter in the encoder, caused by the small wire-load model that
+Design Compiler picked for that block. The final numbers will come from the
+placed-and-routed netlists and from PrimeTime PX with simulated activity.
 
 Formality, post-synthesis simulation, IC Compiler, post-layout simulation, and
 PrimeTime are the next steps.

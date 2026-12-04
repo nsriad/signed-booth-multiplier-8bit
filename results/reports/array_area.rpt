@@ -1,0 +1,54 @@
+ 
+****************************************
+Report : area
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 20:20:51 2026
+****************************************
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+Number of ports:                          900
+Number of nets:                          1355
+Number of cells:                          478
+Number of combinational cells:            417
+Number of sequential cells:                32
+Number of macros/black boxes:               0
+Number of buf/inv:                         14
+Number of references:                       2
+
+Combinational area:               5205.196850
+Buf/Inv area:                       77.414402
+Noncombinational area:            1032.192017
+Macro/Black Box area:                0.000000
+Net Interconnect area:             319.920824
+
+Total cell area:                  6237.388866
+Total area:                       6557.309690
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------
+mul                               6237.3889    100.0     0.0000  1032.1920  0.0000  mul
+core                              5205.1968     83.5   433.1520     0.0000  0.0000  array_core
+core/cpa                           456.1920      7.3     0.0000     0.0000  0.0000  cpa16
+core/cpa/add_11                    456.1920      7.3   456.1920     0.0000  0.0000  cpa16_DW01_add_0
+core/tree                         4315.8528     69.2     0.0000     0.0000  0.0000  csa_tree_array
+core/tree/l1a                      616.5504      9.9   616.5504     0.0000  0.0000  csa32_0
+core/tree/l1b                      616.5504      9.9   616.5504     0.0000  0.0000  csa32_6
+core/tree/l1c                      616.5504      9.9   616.5504     0.0000  0.0000  csa32_5
+core/tree/l2a                      616.5504      9.9   616.5504     0.0000  0.0000  csa32_4
+core/tree/l2b                      616.5504      9.9   616.5504     0.0000  0.0000  csa32_3
+core/tree/l3                       616.5504      9.9   616.5504     0.0000  0.0000  csa32_2
+core/tree/l4                       616.5504      9.9   616.5504     0.0000  0.0000  csa32_1
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------
+Total                                                 5205.1968  1032.1920  0.0000
+
+1

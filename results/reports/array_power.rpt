@@ -1,0 +1,65 @@
+Loading db file '/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : mul
+Version: V-2023.12-SP5
+Date   : Thu Dec  3 20:20:51 2026
+****************************************
+
+
+Library(s) Used:
+
+    saed90nm_max (File: /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db)
+
+
+Operating Conditions: WORST   Library: saed90nm_max
+Wire Load Model Mode: enclosed
+
+Design        Wire Load Model            Library
+------------------------------------------------
+mul                    8000              saed90nm_max
+array_core             8000              saed90nm_max
+csa_tree_array         8000              saed90nm_max
+cpa16                  8000              saed90nm_max
+csa32_0                8000              saed90nm_max
+csa32_1                8000              saed90nm_max
+csa32_2                8000              saed90nm_max
+csa32_3                8000              saed90nm_max
+csa32_4                8000              saed90nm_max
+csa32_5                8000              saed90nm_max
+csa32_6                8000              saed90nm_max
+cpa16_DW01_add_0       8000              saed90nm_max
+
+
+Global Operating Voltage = 0.7  
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000ff
+    Time Units = 1ns
+    Dynamic Power Units = 1uW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+mul                                       2.364    9.958 2.06e+07   32.959 100.0
+  core (array_core)                       2.278    9.941 1.78e+07   30.017  91.1
+    cpa (cpa16)                           0.130    1.145 1.54e+06    2.810   8.5
+      add_11 (cpa16_DW01_add_0)           0.130    1.145 1.54e+06    2.810   8.5
+    tree (csa_tree_array)                 1.685    8.516 1.54e+07   25.636  77.8
+      l4 (csa32_1)                        0.541    2.106 2.22e+06    4.870  14.8
+      l3 (csa32_2)                        0.324    1.754 2.21e+06    4.291  13.0
+      l2b (csa32_3)                       0.169    0.952 2.19e+06    3.308  10.0
+      l2a (csa32_4)                       0.227    1.287 2.22e+06    3.735  11.3
+      l1c (csa32_5)                       0.128    0.699 2.19e+06    3.021   9.2
+      l1b (csa32_6)                       0.150    0.853 2.20e+06    3.200   9.7
+      l1a (csa32_0)                       0.147    0.865 2.20e+06    3.210   9.7
+1

@@ -1,0 +1,521 @@
+Info: [VCS_SAVE_RESTORE_INFO] ASLR (Address Space Layout Randomization) is detected on the machine. To enable $save functionality, ASLR will be switched off and simv re-executed.
+Please use '-no_save' simv switch to avoid this.
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+               Version V-2023.12-SP5 for linux64 - Jul 16, 2024 
+
+                    Copyright (c) 1988 - 2024 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+Initializing...
+Initializing gui preferences from file  ~/.synopsys_dc_gui/preferences.tcl
+Current time:       Thu Dec  3 20:20:50 2026
+CPU Model:          Intel(R) Xeon(R) Gold 6444Y
+CPU Details:        Cores = 1 : Sockets = 1 : Cache Size = 46080 KB : Freq = 3.94 GHz
+OS:                 Linux 5.14.0-687.34.1.el9_8.x86_64
+RAM:                250 GB (Free  19 GB)
+Swap:                31 GB (Free   1 GB)
+Work Filesystem:    /home mounted to /dev/mapper/h2-h2
+Tmp Filesystem:     / mounted to /dev/mapper/rhel-root
+Work Disk:          10727 GB (Free 4356 GB)
+Tmp Disk:           660 GB (Free 554 GB)
+
+CPU Load: 401%, Ram Free: 19 GB, Swap Free: 1 GB, Work Disk Free: 4356 GB, Tmp Disk Free: 554 GB
+# synthesis of the array baseline
+# -define ARRAY makes mul.sv use array_core
+# run from build/dc-syn: dc_shell -f array_run-dc.tcl | tee array_dc.log
+file mkdir reports output
+lappend search_path ../../src
+. /apps/synopsys2023/syn/V-2023.12-SP5/libraries/syn /apps/synopsys2023/syn/V-2023.12-SP5/dw/syn_ver /apps/synopsys2023/syn/V-2023.12-SP5/dw/sim_ver ../../src
+define_design_lib WORK -path work
+1
+set link_library [list /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db /apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db /apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db]
+/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db /apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db /apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db
+set target_library [list /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db]
+/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db
+set_svf "array_syn.svf"
+1
+analyze -library WORK -format sverilog -define ARRAY "csa32.sv cpa16.sv csa_tree_array.sv array_core.sv mul.sv"
+Running PRESTO HDLC
+Compiling source file ../../src/csa32.sv
+Compiling source file ../../src/cpa16.sv
+Compiling source file ../../src/csa_tree_array.sv
+Compiling source file ../../src/array_core.sv
+Compiling source file ../../src/mul.sv
+Presto compilation completed successfully.
+Loading db file '/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db'
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+1
+elaborate -architecture verilog -library WORK "mul"
+Loading db file '/apps/synopsys2023/syn/V-2023.12-SP5/libraries/syn/gtech.db'
+Loading db file '/apps/synopsys2023/syn/V-2023.12-SP5/libraries/syn/standard.sldb'
+  Loading link library 'saed90nm_max'
+  Loading link library 'gtech'
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+Running PRESTO HDLC
+Warning:  ../../src/mul.sv:32: signed to unsigned assignment occurs. (VER-318)
+Warning:  ../../src/mul.sv:33: signed to unsigned assignment occurs. (VER-318)
+Warning:  ../../src/mul.sv:34: unsigned to signed assignment occurs. (VER-318)
+
+Inferred memory devices in process
+	in routine mul line 22 in file
+		'../../src/mul.sv'.
+===============================================================================
+|    Register Name    |   Type    | Width | Bus | MB | AR | AS | SR | SS | ST |
+===============================================================================
+|     product_reg     | Flip-flop |  16   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       ra_reg        | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+|       rb_reg        | Flip-flop |   8   |  Y  | N  | Y  | N  | N  | N  | N  |
+===============================================================================
+Presto compilation completed successfully. (mul)
+Elaborated 1 design.
+Current design is now 'mul'.
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+Information: Building the design 'array_core'. (HDL-193)
+Presto compilation completed successfully. (array_core)
+Information: Building the design 'csa_tree_array'. (HDL-193)
+Presto compilation completed successfully. (csa_tree_array)
+Information: Building the design 'cpa16'. (HDL-193)
+Presto compilation completed successfully. (cpa16)
+Information: Building the design 'csa32'. (HDL-193)
+Presto compilation completed successfully. (csa32)
+1
+link
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+
+  Linking design 'mul'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  saed90nm_max (library)      /apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db
+
+1
+create_clock clk -name ideal_clock1 -period 20
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+1
+set_max_area 0
+1
+compile -map_effort medium -area_effort medium
+CPU Load: 6%, Ram Free: 19 GB, Swap Free: 1 GB, Work Disk Free: 4356 GB, Tmp Disk Free: 554 GB
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | V-2023.12-DWBB_202312.5 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler                                                                   |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 861                                    |
+| Number of User Hierarchies                              | 10                                     |
+| Sequential Cell Count                                   | 32                                     |
+| Macro Count                                             | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 2                                      |
+| Number of VT Class                                      | 1                                      |
+| Number of Clocks                                        | 1                                      |
+| Number of Dont Touch Cells                              | 0                                      |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+
+Information: There are 83 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'cpa16'
+  Processing 'csa32_0'
+  Processing 'csa_tree_array'
+  Processing 'array_core'
+  Processing 'mul'
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+
+  Beginning Implementation Selection
+  ----------------------------------
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+  Processing 'cpa16_DW01_add_0'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00    6463.2      0.00       0.0       0.0                          
+    0:00:00    6463.2      0.00       0.0       0.0                          
+    0:00:00    6463.2      0.00       0.0       0.0                          
+    0:00:00    6463.2      0.00       0.0       0.0                          
+    0:00:00    6463.2      0.00       0.0       0.0                          
+    0:00:00    6274.3      0.00       0.0       0.0                          
+    0:00:00    6270.6      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (max_area 0)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6263.2      0.00       0.0       0.0                          
+    0:00:00    6254.0      0.00       0.0       0.0                          
+    0:00:00    6248.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+    0:00:00    6237.4      0.00       0.0       0.0                          
+Loading db file '/apps/designlib/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_max.db'
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+CPU Load: 6%, Ram Free: 19 GB, Swap Free: 1 GB, Work Disk Free: 4356 GB, Tmp Disk Free: 554 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+check_design
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_min.db'. (UID-3)
+Warning: Can't read link_library file '/apps/synopsys2017/cafe/SAED/SAED90_EDK/SAED_EDK90nm/Digital_Standard_cell_Library/synopsys/models/saed90nm_typ.db'. (UID-3)
+ 
+****************************************
+check_design summary:
+Version:     V-2023.12-SP5
+Date:        Thu Dec  3 20:20:51 2026
+****************************************
+
+                   Name                                            Total
+--------------------------------------------------------------------------------
+Inputs/Outputs                                                     10
+    Unconnected ports (LINT-28)                                     2
+    Constant outputs (LINT-52)                                      8
+
+Cells                                                              90
+    Connected to power or ground (LINT-32)                         88
+    Nets connected to multiple pins on same cell (LINT-33)          2
+--------------------------------------------------------------------------------
+
+Warning: In design 'cpa16_DW01_add_0', port 'CI' is not connected to any nets. (LINT-28)
+Warning: In design 'cpa16_DW01_add_0', port 'CO' is not connected to any nets. (LINT-28)
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[11]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[10]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[9]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r0[8]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[11]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[10]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[9]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r1[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[11]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[10]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r2[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[11]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r3[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[3]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r4[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[4]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[3]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r5[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[5]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[4]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[3]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r6[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[15]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[6]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[5]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[4]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[3]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r7[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[15]' is connected to logic 1. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[14]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[13]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[12]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[11]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[10]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[9]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[8]' is connected to logic 1. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[7]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[6]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[5]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[4]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[3]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[2]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[1]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'tree' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'r8[0]' is connected to logic 0. 
+Warning: In design 'array_core', a pin on submodule 'cpa' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'c[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l2a' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'y[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l2b' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'x[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l2b' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'z[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l3' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'y[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'y[0]' is connected to logic 0. 
+Warning: In design 'csa_tree_array', a pin on submodule 'l4' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'z[0]' is connected to logic 0. 
+Warning: In design 'cpa16', a pin on submodule 'add_11' is connected to logic 1 or logic 0. (LINT-32)
+   Pin 'CI' is connected to logic 0. 
+Warning: In design 'array_core', the same net is connected to more than one pin on submodule 'tree'. (LINT-33)
+   Net '*Logic0*' is connected to pins 'r0[15]', 'r0[14]'', 'r0[13]', 'r0[12]', 'r0[11]', 'r0[10]', 'r0[9]', 'r0[8]', 'r1[15]', 'r1[14]', 'r1[13]', 'r1[12]', 'r1[11]', 'r1[10]', 'r1[9]', 'r1[0]', 'r2[15]', 'r2[14]', 'r2[13]', 'r2[12]', 'r2[11]', 'r2[10]', 'r2[1]', 'r2[0]', 'r3[15]', 'r3[14]', 'r3[13]', 'r3[12]', 'r3[11]', 'r3[2]', 'r3[1]', 'r3[0]', 'r4[15]', 'r4[14]', 'r4[13]', 'r4[12]', 'r4[3]', 'r4[2]', 'r4[1]', 'r4[0]', 'r5[15]', 'r5[14]', 'r5[13]', 'r5[4]', 'r5[3]', 'r5[2]', 'r5[1]', 'r5[0]', 'r6[15]', 'r6[14]', 'r6[5]', 'r6[4]', 'r6[3]', 'r6[2]', 'r6[1]', 'r6[0]', 'r7[15]', 'r7[6]', 'r7[5]', 'r7[4]', 'r7[3]', 'r7[2]', 'r7[1]', 'r7[0]', 'r8[14]', 'r8[13]', 'r8[12]', 'r8[11]', 'r8[10]', 'r8[9]', 'r8[7]', 'r8[6]', 'r8[5]', 'r8[4]', 'r8[3]', 'r8[2]', 'r8[1]', 'r8[0]'.
+Warning: In design 'array_core', the same net is connected to more than one pin on submodule 'tree'. (LINT-33)
+   Net '*Logic1*' is connected to pins 'r8[15]', 'r8[8]''.
+Warning: In design 'csa_tree_array', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_0', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_1', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_2', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_3', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_4', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_5', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+Warning: In design 'csa32_6', output port 'c[0]' is connected directly to 'logic 0'. (LINT-52)
+1
+set_svf -off
+1
+report_timing -transition_time -nets -attributes -nosplit > reports/array_timing.rpt
+report_area -nosplit -hierarchy > reports/array_area.rpt
+report_power -nosplit -hier > reports/array_power.rpt
+report_qor  > reports/array_qor.rpt
+report_constraints > reports/array_constraints.rpt
+report_hierarchy > reports/array_hierarchy.rpt
+report_resources > reports/array_resources.rpt
+report_reference > reports/array_reference.rpt
+change_names -rules verilog -hierarchy
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+1
+write -format ddc -hierarchy -output output/array_syn.ddc
+Writing ddc file 'output/array_syn.ddc'.
+1
+write -f verilog -hierarchy -output output/array_syn.sv
+Writing verilog file 'output/array_syn.sv'.
+Warning: Verilog 'assign' or 'tran' statements are written out. (VO-4)
+1
+write_sdc -version 1.7 -nosplit output/array_syn.sdc
+1
+quit
+
+Memory usage for this session 132 Mbytes.
+Memory usage for this session including child processes 132 Mbytes.
+CPU usage for this session 2 seconds ( 0.00 hours ).
+Elapsed time for this session 3 seconds ( 0.00 hours ).
+
+Thank you...
