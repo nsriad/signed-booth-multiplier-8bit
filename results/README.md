@@ -11,7 +11,7 @@ the run is repeated, so this folder always holds the latest numbers.
 | `reports/*_timing.rpt` | critical path |
 | `reports/*_power.rpt` | power estimate, total and per block |
 | `reports/*_qor.rpt` | summary: levels of logic, slack, cell count, area |
-| `dve_booth.png` | DVE waveform of the 12 corner cases, signed decimal |
+| `dve_booth.png`, `dve_array.png` | DVE waveforms of the 12 corner cases, two's complement |
 
 Layout and power reports from IC Compiler and PrimeTime will be added here
 with the same `booth_` and `array_` prefixes.
