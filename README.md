@@ -185,15 +185,15 @@ Both designs pass every check: RTL, post-synthesis, and post-layout simulation
 [`results/`](results/README.md).
 
 Final numbers after place and route, SAED 90 nm `saed90nm_max`, 20 ns clock.
-Area and delay come from IC Compiler, power from PrimeTime PX (averaged, with
-activity from the post-layout simulation of the 12 corner cases).
+Area, net length, and delay come from the IC Compiler area, QoR, and timing
+reports, and power from PrimeTime PX (averaged, with activity from the
+post-layout simulation of the 12 corner cases).
 
 | | Booth | array | Booth vs array |
 |---|---|---|---|
-| core area (um^2) | 7575.6 | 10257.4 | -26.1% |
 | cell area (um^2) | 4620.0 | 6237.4 | -25.9% |
 | cells | 316 | 449 | -29.6% |
-| wire length (um) | 9070.5 | 14156.8 | -35.9% |
+| net length (um) | 9103.0 | 14049.7 | -35.2% |
 | critical path (ns) | 10.42 | 8.04 | +29.6% |
 | average power (uW) | 51.9 | 49.4 | +5.1% |
 | PDP (pJ) | 0.541 | 0.397 | +36.2% |
