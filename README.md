@@ -297,3 +297,7 @@ product always fits in 16 bits.
 4. C. R. Baugh and B. A. Wooley, "A two's complement parallel array
    multiplication algorithm," *IEEE Transactions on Computers*, vol. C-22,
    no. 12, pp. 1045-1047, Dec. 1973.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
