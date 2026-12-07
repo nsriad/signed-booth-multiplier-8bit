@@ -216,7 +216,7 @@ post-layout simulation of the 12 corner cases).
 | average power (uW) | 51.9 | 49.4 | +5.1% |
 | PDP (pJ) | 0.541 | 0.397 | +36.2% |
 
-![Booth relative to array](docs/figures/plot_compare.png)
+<img src="docs/figures/plot_compare.png" alt="Booth relative to array" width="470">
 
 The Booth design is about a quarter smaller, because its CSA tree reduces five
 rows instead of nine. It is slower: the encoder and partial product generator
@@ -227,13 +227,13 @@ less (16.0 against 21.0 uW) but switches more inside the tree and the CPA.
 Cell area by block after synthesis, and the critical path after layout split
 by segment:
 
-![Area by block](docs/figures/plot_area.png)
+<img src="docs/figures/plot_area.png" alt="Area by block" width="480">
 
-![Critical path by segment](docs/figures/plot_path.png)
+<img src="docs/figures/plot_path.png" alt="Critical path by segment" width="520">
 
 Averaged power by block after layout:
 
-![Power by block](docs/figures/plot_power.png)
+<img src="docs/figures/plot_power.png" alt="Power by block" width="465">
 
 Routed layouts (filler cells hidden; each view is fitted to its own core, so
 the two are not to the same scale):
