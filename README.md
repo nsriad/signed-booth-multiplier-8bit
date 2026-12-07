@@ -10,6 +10,13 @@ power-delay product.
 Booth encoding reads the multiplier two bits at a time, so it produces four
 partial product rows instead of eight. The encoder and selector logic add some
 cost back, so the project measures the net result instead of assuming it.
+The dashed blocks in the figure mark where an approximate version would differ;
+it is not part of this project.
+
+**Result in short:** at 8 bits, the Booth design is 25.9% smaller in cell area
+and needs 35.2% less wire, but its critical path is 29.6% longer and its
+power-delay product 36.2% higher than the array baseline. Both designs pass
+exhaustive simulation at RTL, after synthesis, and after layout.
 
 ## Designs
 
@@ -59,6 +66,17 @@ results/        simulation logs and tool reports used for the results below
 | `csa32.sv` | one carry-save layer, three rows in and two out | both |
 | `cpa16.sv` | final 16-bit carry-propagate adder | both |
 | `mul_testbench.sv` | self-checking testbench | both |
+
+## Requirements
+
+- Synopsys VCS and DVE, Design Compiler, Formality, IC Compiler, and
+  PrimeTime PX. The results were produced with release V-2023.12 (SP2 for
+  VCS, SP5 for the others).
+- The SAED 90 nm EDK. The scripts and the commands below read it from
+  `/apps/designlib/SAED90_EDK/SAED_EDK90nm/`. On another machine, change this
+  path in the tcl scripts and in the gate-level simulation commands.
+
+Run the steps in order; each one reads the output of the step before it.
 
 ## 1. Functional verification (VCS, RTL)
 
@@ -198,11 +216,31 @@ post-layout simulation of the 12 corner cases).
 | average power (uW) | 51.9 | 49.4 | +5.1% |
 | PDP (pJ) | 0.541 | 0.397 | +36.2% |
 
+![Booth relative to array](docs/figures/plot_compare.png)
+
 The Booth design is about a quarter smaller, because its CSA tree reduces five
 rows instead of nine. It is slower: the encoder and partial product generator
 take longer than one AND gate, and its critical path enters the ripple-carry
 CPA at bit 1 instead of bit 5. It uses slightly more power, because it leaks
 less (16.0 against 21.0 uW) but switches more inside the tree and the CPA.
+
+Cell area by block after synthesis, and the critical path after layout split
+by segment:
+
+![Area by block](docs/figures/plot_area.png)
+
+![Critical path by segment](docs/figures/plot_path.png)
+
+Averaged power by block after layout:
+
+![Power by block](docs/figures/plot_power.png)
+
+Routed layouts (filler cells hidden; each view is fitted to its own core, so
+the two are not to the same scale):
+
+| Booth | array |
+|---|---|
+| ![Booth layout](results/layout_booth.png) | ![Array layout](results/layout_array.png) |
 
 ## How the designs work
 
