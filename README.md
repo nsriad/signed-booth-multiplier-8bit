@@ -5,7 +5,11 @@ same size, written in SystemVerilog and taken through the Synopsys flow in the
 SAED 90 nm library. Both designs are compared on area, delay, power, and
 power-delay product.
 
+<div align="center">
+
 ![Top level](docs/figures/overview.png)
+
+</div>
 
 Booth encoding reads the multiplier two bits at a time, so it produces four
 partial product rows instead of eight. The encoder and selector logic add some
@@ -26,17 +30,29 @@ Only the partial product stage differs, which keeps the comparison fair. The
 Booth core is used by default. Defining `ARRAY` switches `mul.sv` to the
 array core, so each design is built and run through the flow separately.
 
+<div align="center">
+
 | design | partial products | rows | tree layers | how to select |
 |---|---|---|---|---|
 | Booth | radix-4 Booth encoder and selector | 4 plus a correction row | 3 | default |
 | array | AND array with Baugh-Wooley terms | 8 plus a constant row | 4 | define `ARRAY` |
 
+</div>
+
 Ports: `clk`, `rst_n` (active low), signed `a[7:0]`, signed `b[7:0]`, signed
 `product[15:0]`. Inputs and output are registered, so latency is two clocks.
 
+<div align="center">
+
 ![Partial products](docs/figures/booth.png)
 
+</div>
+
+<div align="center">
+
 ![Reduction tree](docs/figures/csa_tree.png)
+
+</div>
 
 ## Folder layout
 
@@ -54,6 +70,8 @@ results/        simulation logs and tool reports used for the results below
 
 ### Source files
 
+<div align="center">
+
 | file | block in the top-level figure | used by |
 |---|---|---|
 | `mul.sv` | top level with Reg A, Reg B, Reg P | both |
@@ -66,6 +84,8 @@ results/        simulation logs and tool reports used for the results below
 | `csa32.sv` | one carry-save layer, three rows in and two out | both |
 | `cpa16.sv` | final 16-bit carry-propagate adder | both |
 | `mul_testbench.sv` | self-checking testbench | both |
+
+</div>
 
 ## Requirements
 
@@ -207,6 +227,8 @@ Area, net length, and delay come from the IC Compiler area, QoR, and timing
 reports, and power from PrimeTime PX (averaged, with activity from the
 post-layout simulation of the 12 corner cases).
 
+<div align="center">
+
 | | Booth | array | Booth vs array |
 |---|---|---|---|
 | cell area (um^2) | 4620.0 | 6237.4 | -25.9% |
@@ -216,7 +238,13 @@ post-layout simulation of the 12 corner cases).
 | average power (uW) | 51.9 | 49.4 | +5.1% |
 | PDP (pJ) | 0.541 | 0.397 | +36.2% |
 
+</div>
+
+<div align="center">
+
 <img src="docs/figures/plot_compare.png" alt="Booth relative to array" width="470">
+
+</div>
 
 The Booth design is about a quarter smaller, because its CSA tree reduces five
 rows instead of nine. It is slower: the encoder and partial product generator
@@ -227,20 +255,36 @@ less (16.0 against 21.0 uW) but switches more inside the tree and the CPA.
 Cell area by block after synthesis, and the critical path after layout split
 by segment:
 
+<div align="center">
+
 <img src="docs/figures/plot_area.png" alt="Area by block" width="480">
+
+</div>
+
+<div align="center">
 
 <img src="docs/figures/plot_path.png" alt="Critical path by segment" width="520">
 
+</div>
+
 Averaged power by block after layout:
 
+<div align="center">
+
 <img src="docs/figures/plot_power.png" alt="Power by block" width="465">
+
+</div>
 
 Routed layouts (filler cells hidden; each view is fitted to its own core, so
 the two are not to the same scale):
 
+<div align="center">
+
 | Booth | array |
 |---|---|
 | ![Booth layout](results/layout_booth.png) | ![Array layout](results/layout_array.png) |
+
+</div>
 
 ## How the designs work
 
@@ -256,6 +300,8 @@ product = sum over i of d[i] * a * 4^i
 
 The encoder turns each digit into three control bits:
 
+<div align="center">
+
 | group | digit | neg | one | two | row |
 |---|---|---|---|---|---|
 | 000 | 0 | 0 | 0 | 0 | 0 |
@@ -266,6 +312,8 @@ The encoder turns each digit into three control bits:
 | 101 | -1 | 1 | 1 | 0 | -a |
 | 110 | -1 | 1 | 1 | 0 | -a |
 | 111 | 0 | 0 | 0 | 0 | 0 |
+
+</div>
 
 A negative digit inverts its row and adds a correction bit of 1 in column `2i`.
 Those four correction bits form a fifth row into the tree.
